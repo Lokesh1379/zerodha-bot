@@ -87,7 +87,7 @@ export default function NiftyOptions() {
         symbol,
         side,
       });
-      alert(`✅ Trade placed: ${side} ${symbol}`);
+      // alert(`✅ Trade placed: ${side} ${symbol}`);
     } catch (err) {
       console.log(err);
       alert(`❌ Trade failed: ${err.response?.data?.error || err.message}`);

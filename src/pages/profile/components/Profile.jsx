@@ -8,35 +8,26 @@ export default function Profile() {
   const [searchParams] = useSearchParams();
   const [profile, setProfile] = useState(null);
   const { requestToken } = useSelector((state) => state.userProfile);
-  useEffect(() => {
-    async function completeLogin() {
-      try {
-        if (requestToken) {
-          const res = await axios.get(
-            "http://localhost:3000/api/v1/auth/profile"
-          );
-          setProfile(res.data);
-          console.log(res);
-        }
-      } catch (err) {
-        console.error("❌ Login or profile fetch failed:", err);
+
+  async function completeLogin() {
+    try {
+      if (requestToken) {
+        const res = await axios.get(
+          "http://localhost:3000/api/v1/auth/profile"
+        );
+        setProfile(res.data);
+        console.log(res);
       }
+    } catch (err) {
+      console.error("❌ Login or profile fetch failed:", err);
     }
-
-    completeLogin();
-  }, [searchParams]);
-
-  if (!profile) {
-    return (
-      <div className="p-4">
-        <h2 className="text-lg font-bold">Completing Zerodha Login...</h2>
-        <p>Please wait, fetching your profile...</p>
-      </div>
-    );
   }
 
   return (
     <div className="p-6 bg-white shadow-md rounded-xl max-w-md mx-auto mt-10">
+      <button className="border px-3 py-2 " onClick={completeLogin}>
+        Get profile
+      </button>
       <KiteUserProfile profile={profile} />
     </div>
   );

@@ -14,7 +14,7 @@ export default function KiteAuthForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!apiKey || !apiSecret) {
-      alert("Please enter both API Key and Secret.");
+      // alert("Please enter both API Key and Secret.");
       return;
     }
 
@@ -32,13 +32,15 @@ export default function KiteAuthForm() {
         dispatch(setUserCredentials({ apiKey, apiSecret }));
         dispatch(setLoginUrl(response.data?.loginUrl));
         sessionStorage.setItem("loginUrl", response.data?.loginUrl);
-        navigateTo("/kite/callback");
+
+        // ✅ Open Kite login in the same tab
+        window.location.href = response.data?.loginUrl;
       }
     } catch (err) {
       console.error("Error during authentication initiation:", err);
-      alert(
-        "Authentication failed. Please check your credentials and try again."
-      );
+      // alert(
+      //   "Authentication failed. Please check your credentials and try again."
+      // );
     } finally {
       setIsLoading(false);
     }
